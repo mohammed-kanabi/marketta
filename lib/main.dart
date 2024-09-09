@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:marketta/onbording_screen.dart';
-import 'package:marketta/splash.dart';
+import 'package:marketta/onbording/splash.dart';
+
 
 void main() => runApp(markettaapp());
 
