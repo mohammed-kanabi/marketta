@@ -9,6 +9,7 @@ class markettaapp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //mn nawm danaya bradarakam la tanishtm wastayaaa
     return  MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Splash(),
