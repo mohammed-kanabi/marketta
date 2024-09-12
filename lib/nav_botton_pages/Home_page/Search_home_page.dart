@@ -4,7 +4,6 @@ class SearchPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Scaffold for the Search Page with an AppBar and body content
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(180.0), // Increased height for a larger AppBar
         child: Container(
@@ -83,7 +82,6 @@ class SearchPage extends StatelessWidget {
                         suffixIcon: IconButton(
                           icon: Icon(Icons.filter_3_rounded, color: Colors.grey.shade600), // Filter icon
                           onPressed: () {
-                            // Show bottom sheet with filter options
                             showModalBottomSheet(
                               context: context,
                               shape: RoundedRectangleBorder(
@@ -110,7 +108,6 @@ class SearchPage extends StatelessWidget {
                                           textAlign: TextAlign.center,
                                         ),
                                       ),
-                                      SizedBox(height: 20),
                                       _buildDropdown(
                                         context,
                                         'Choose Category',

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'product_detail_item.dart';
 
-// ProductDetailPage to display details of a selected product
 class ProductDetailPage extends StatelessWidget {
   final Map<String, String> item;
 

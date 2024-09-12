@@ -9,7 +9,6 @@ class _VerticalCategoryState extends State<VerticalCategory> {
   int selectedCategoryIndex = 0; // Tracks the currently selected category index
   String selectedCategory = 'Drinks'; // Default selected category
 
-  // List of categories to display
   final List<String> categories = [
     'Drinks',
     'Detergents',
@@ -18,6 +17,15 @@ class _VerticalCategoryState extends State<VerticalCategory> {
     'Tissues',
     'Milk'
   ];
+
+  final Map<String, String> categoryImages = {
+    'Drinks': 'assets/images/drink1.jpg',
+    'Detergents': 'assets/images/deter2.jpg',
+    'Food': 'assets/images/food.jpg',
+    'Sweets': 'assets/images/sweet1.jpg',
+    'Tissues': 'assets/images/Tissues1.jpg',
+    'Milk': 'assets/images/milk1.jpg',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +88,6 @@ class _VerticalCategoryState extends State<VerticalCategory> {
   }
 }
 
-// CategoryItem widget represents each category in the ListView
 class CategoryItem extends StatelessWidget {
   final String imagePath; // Image path for the category
   final String label; // Label for the category
@@ -106,104 +113,5 @@ class CategoryItem extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-// CategoryItemsView displays a grid of items based on the selected category
-class CategoryItemsView extends StatelessWidget {
-  final String category; // The selected category
-
-  CategoryItemsView({required this.category});
-
-  @override
-  Widget build(BuildContext context) {
-    // Fetch items based on the selected category
-    final items = getItemsForCategory(category);
-
-    // Display items in a grid
-    return GridView.builder(
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2, // Number of columns in the grid
-        crossAxisSpacing: 10.0, // Horizontal space between grid items
-        mainAxisSpacing: 10.0, // Vertical space between grid items
-      ),
-      itemCount: items.length, // Number of items in the selected category
-      itemBuilder: (context, index) {
-        final item = items[index]; // Current item
-
-        return Card(
-          elevation: 5, // Elevation of the card for a shadow effect
-          child: Column(
-            children: [
-              Image.asset(
-                item['image'] ?? 'assets/default_image.png', // Use the item's image or a default image
-                fit: BoxFit.cover, // Cover the available space
-                height: 100, // Set the image height
-                width: double.infinity, // Make the image fill the width of the card
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0), // Add padding around the item name
-                child: Text(
-                  item['name'] ?? 'No name', // Display the item name or a default text
-                  style: TextStyle(fontWeight: FontWeight.bold), // Bold text for the item name
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  // Function to get items based on the selected category
-  List<Map<String, String>> getItemsForCategory(String category) {
-    // Example item data for each category
-    if (category == 'Food') {
-      return [
-        {'name': 'Canned Food', 'image': 'assets/pizza.png'},
-        {'name': 'Oil & Butters', 'image': 'assets/burger.png'},
-        {'name': 'Noodles & Pasta', 'image': 'assets/pasta.png'},
-        {'name': 'Sauces', 'image': 'assets/sandwich.png'},
-        {'name': 'Legumes', 'image': 'assets/sandwich.png'},
-        {'name': 'Grains', 'image': 'assets/sandwich.png'},
-        {'name': 'Dairy', 'image': 'assets/sandwich.png'},
-        {'name': 'Ready Food', 'image': 'assets/sandwich.png'},
-      ];
-    }
-    if (category == 'Detergents') {
-      return [
-        {'name': 'Cleaners', 'image': 'assets/pizza.png'},
-        {'name': 'Shampoos & Soaps', 'image': 'assets/burger.png'},
-        {'name': 'Sterilizers', 'image': 'assets/pasta.png'},
-      ];
-    }
-    if (category == 'Drinks') {
-      return [
-        {'name': 'Energy Drinks', 'image': 'assets/water.png'},
-        {'name': 'Soft Drinks', 'image': 'assets/juice.png'},
-        {'name': 'Coffee & Tea', 'image': 'assets/coffee.png'},
-        {'name': 'Juices', 'image': 'assets/tea.png'},
-      ];
-    }
-    if (category == 'Sweets') {
-      return [
-        {'name': 'Nestles', 'image': 'assets/chocolate.png'},
-        {'name': 'Candies', 'image': 'assets/candy.png'},
-      ];
-    }
-    if (category == 'Milk') {
-      return [
-        {'name': 'Baby Milk', 'image': 'assets/chips.png'},
-      ];
-    }
-    if (category == 'Tissues') {
-      return [
-        {'name': 'Normal Tissues', 'image': 'assets/soda.png'},
-        {'name': 'Toilet Tissues', 'image': 'assets/tea.png'},
-      ];
-    }
-    
-    // Default empty list or handle other cases
-    return [];
   }
 }

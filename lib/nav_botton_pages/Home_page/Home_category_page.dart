@@ -17,7 +17,6 @@ class _HomePagecategoryState extends State<HomePagecategory> {
   void initState() {
     super.initState();
     // Auto-slide the PageView images every 3 seconds
-    Future.delayed(Duration.zero, () {
       Timer.periodic(Duration(seconds: 3), (Timer timer) {
         setState(() {
           if (currentPageIndex < 1) {
