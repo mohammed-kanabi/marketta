@@ -1,7 +1,7 @@
 // Import necessary packages
 import 'package:animate_do/animate_do.dart'; // For animation effects
 import 'package:flutter/material.dart'; // Flutter's core UI package
-import 'package:marketta/signinscreen.dart'; // Your sign-in screen
+
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'; // For page indicators
 import 'package:lottie/lottie.dart';
 
@@ -30,6 +30,7 @@ class _IntroductionPageViewState extends State<IntroductionPageView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       backgroundColor: Colors.white, // Set the background color of the screen
       body: Column(
         children: [

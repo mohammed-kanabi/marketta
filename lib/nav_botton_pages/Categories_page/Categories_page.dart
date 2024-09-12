@@ -16,6 +16,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(100.0), // Adjust height of the AppBar
         child: Container(
@@ -35,8 +36,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
             toolbarHeight: 125, // Set custom toolbar height
             title: Center(
               child: Text(
-                'Categories',
-                style: TextStyle(color: Colors.white, fontSize: 25), // Style for the AppBar title
+                'بەشەکان',
+                style: TextStyle(color: Colors.white, fontSize: 25,fontFamily: 'schyler'), // Style for the AppBar title
               ),
             ),
             centerTitle: true, // Center the AppBar title

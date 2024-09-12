@@ -24,8 +24,8 @@ class _MyCartPageState extends State<MyCartPage> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'My Cart',
-          style: TextStyle(color: Colors.white),
+          'سەبەتەکەم',
+          style: TextStyle(color: Colors.white,fontFamily: 'schyler'),
         ),
         backgroundColor: Color(0XFF4CC3CF),
         shape: RoundedRectangleBorder(
@@ -49,11 +49,11 @@ class _MyCartPageState extends State<MyCartPage> {
                         final item = cartItems[index];
                         return ListTile(
                           title: Text(item.name),
-                          subtitle: Text('Quantity: ${item.quantity}'),
+                          subtitle: Text(':ژمارەی بابەتەکە ${item.quantity}',style: TextStyle(fontFamily: 'schyler'),),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text('Price: ${item.price * item.quantity} IQD'),
+                              Text(':نرخ ${item.price * item.quantity} IQD',style: TextStyle(fontFamily: 'schyler'),),
                               IconButton(
                                 icon: Icon(Icons.delete, color: Colors.red),
                                 onPressed: () {
@@ -67,7 +67,7 @@ class _MyCartPageState extends State<MyCartPage> {
                         );
                       },
                     )
-                  : Center(child: Text('No items in the cart')),
+                  : Center(child: Text('هیچ شتێک لەناو سەبەتەکە نییە',style: TextStyle(fontFamily: 'schyler'))),
             ),
             // Display total price
             Padding(
@@ -75,7 +75,7 @@ class _MyCartPageState extends State<MyCartPage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('TOTAL', style: TextStyle(fontSize: 22, color: Colors.black)),
+                  Text('کۆیی گشتی', style: TextStyle(fontSize: 22, color: Colors.black,fontFamily: 'schyler')),
                   Text('IQD ${_cartManager.totalPrice.toStringAsFixed(2)}', style: TextStyle(fontSize: 18)),
                 ],
               ),
@@ -100,8 +100,8 @@ class _MyCartPageState extends State<MyCartPage> {
                         ),
                       ),
                       child: Text(
-                        'Delete All',
-                        style: TextStyle(color: Colors.white, fontSize: 18),
+                        'هەمووی بسڕەوە',
+                        style: TextStyle(color: Colors.white, fontSize: 18,fontFamily: 'schyler'),
                       ),
                     ),
                   ),
@@ -123,7 +123,7 @@ class _MyCartPageState extends State<MyCartPage> {
                             
                             // Show a confirmation SnackBar
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Order sent successfully!')),
+                              SnackBar(content: Text('داواکاری بە سەرکەوتوویی نێردراوە',style: TextStyle(fontFamily: 'schyler'))),
                             );
                           }
                         });
@@ -136,8 +136,8 @@ class _MyCartPageState extends State<MyCartPage> {
                         ),
                       ),
                       child: Text(
-                        'Send Order',
-                        style: TextStyle(color: Colors.white, fontSize: 18),
+                        'ناردنی داواکاری',
+                        style: TextStyle(color: Colors.white, fontSize: 18,fontFamily: 'schyler'),
                       ),
                     ),
                   ),
@@ -162,8 +162,8 @@ class _MyCartPageState extends State<MyCartPage> {
                   ),
                 ),
                 child: Text(
-                  'View Orders',
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+                  'بینینی داواکارییەکان',
+                  style: TextStyle(color: Colors.white, fontSize: 18,fontFamily: 'schyler'),
                 ),
               ),
             ),
@@ -252,7 +252,7 @@ class MyOrdersPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('My Orders', style: TextStyle(color: Colors.white)),
+        title: Text('داواکاریەکەم', style: TextStyle(color: Colors.white,fontFamily: 'schyler')),
         backgroundColor: Color(0XFF4CC3CF),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
@@ -269,19 +269,19 @@ class MyOrdersPage extends StatelessWidget {
                   return Card(
                     margin: EdgeInsets.symmetric(vertical: 8.0),
                     child: ListTile(
-                      title: Text('Order ${index + 1}'),
+                      title: Text('داواکاریی ${index + 1}',style: TextStyle(fontFamily: 'schyler')),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: order.items.map((item) {
                           return Text('${item.name} x ${item.quantity}');
                         }).toList(),
                       ),
-                      trailing: Text('Total: ${order.totalPrice.toStringAsFixed(2)} IQD'),
+                      trailing: Text('کۆیی گشتی: ${order.totalPrice.toStringAsFixed(2)} IQD',style: TextStyle(fontFamily: 'schyler')),
                     ),
                   );
                 },
               )
-            : Center(child: Text('No orders found')),
+            : Center(child: Text('هیچ داواکاریەک نەدۆزراوەتەوە',style: TextStyle(fontFamily: 'schyler'))),
       ),
     );
   }

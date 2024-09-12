@@ -23,10 +23,11 @@ class ProfilePage extends StatelessWidget {
             toolbarHeight: 125, // Set the height of the toolbar
             title: Center(
               child: Text(
-                'Profile', // Set the title text
+                'پرۆفایل', // Set the title text
                 style: TextStyle(
                   color: Colors.white, // Set text color
-                  fontSize: 20.0, // Set text size
+                  fontSize: 20.0,
+                  fontFamily: 'schyler' // Set text size
                 ),
               ),
             ),

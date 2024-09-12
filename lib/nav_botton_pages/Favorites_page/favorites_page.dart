@@ -22,8 +22,8 @@ class FavoritesPage extends StatelessWidget {
           child: AppBar(
             title: Center(
               child: Text(
-                'Favorite Items',
-                style: TextStyle(color: Colors.white), // White text color for the title.
+                'بابەتە دڵخوازەکان',
+                style: TextStyle(color: Colors.white,fontFamily: 'schyler'), // White text color for the title.
               ),
             ),
             backgroundColor: Colors.transparent, // Makes AppBar background transparent to show the custom container's background.
@@ -36,7 +36,7 @@ class FavoritesPage extends StatelessWidget {
         children: [
           // Main content that shows a list of favorite items.
           favorites.isEmpty
-              ? Center(child: Text('No favorite items yet!')) // Shows a message when the favorites list is empty.
+              ? Center(child: Text('هێشتا هیچ شتێکی دڵخوازت نییە',style: TextStyle(fontFamily: 'schyler'),)) // Shows a message when the favorites list is empty.
               : ListView.builder(
                   itemCount: favorites.length, // Number of items in the favorites list.
                   itemBuilder: (context, index) {

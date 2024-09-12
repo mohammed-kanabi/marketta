@@ -129,7 +129,7 @@ class _LoginViewState extends State<LoginView> {
             height: size.height * 0.03,
           ),
           Text(
-            'Login',
+            'چوونەژوورەوە',
             style: kLoginTitleStyle(size), // Custom style for the login title
           ),
           const SizedBox(
@@ -147,8 +147,8 @@ class _LoginViewState extends State<LoginView> {
                   style: kTextFormFieldStyle(),
                   decoration: InputDecoration(
                     prefixIcon: Icon(Icons.person, color: Color(0XFF4CC3CF)),
-                    hintText: 'Username or Email',
-                    hintStyle: TextStyle(color: Colors.grey[500]),
+                    hintText: 'ناوی بەکارهێنەر یان ئیمەیڵ',
+                    hintStyle: TextStyle(color: Colors.grey[500],fontFamily: 'schyler'),
                     enabledBorder: const OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(25)),
                       borderSide: BorderSide(color: Colors.transparent),
@@ -163,11 +163,11 @@ class _LoginViewState extends State<LoginView> {
                   controller: nameController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter username';
+                      return 'تکایە ناوی بەکارهێنەر دابنێ';
                     } else if (value.length < 4) {
-                      return 'At least enter 4 characters';
+                      return 'بەلایەنی کەمەوە ٤ پیت دابنێ';
                     } else if (value.length > 13) {
-                      return 'Maximum character is 13';
+                      return 'زۆرترین پیت13 پیتە';
                     }
                     return null;
                   },
@@ -194,8 +194,8 @@ class _LoginViewState extends State<LoginView> {
                         });
                       },
                     ),
-                    hintText: 'Password',
-                    hintStyle: TextStyle(color: Colors.grey[500]),
+                    hintText: 'وشەی نهێنی',
+                    hintStyle: TextStyle(color: Colors.grey[500],fontFamily: 'schyler'),
                     enabledBorder: const OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(25)),
                       borderSide: BorderSide(color: Colors.transparent),
@@ -209,11 +209,11 @@ class _LoginViewState extends State<LoginView> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter some text';
+                      return 'تکایە هەندێک دەق دابنێ';
                     } else if (value.length < 7) {
-                      return 'At least enter 7 characters';
+                      return 'بەلایەنی کەمەوە ٧ پیت دابنێ';
                     } else if (value.length > 13) {
-                      return 'Maximum character is 13';
+                      return 'زۆرترین پیت13 پیتە';
                     }
                     return null;
                   },
@@ -222,7 +222,7 @@ class _LoginViewState extends State<LoginView> {
                   height: size.height * 0.02,
                 ),
                 Text(
-                  'Creating an account means you\'re okay with our Terms of Services and our Privacy Policy',
+                  'Privacy Policy دروستکردنی ئەکاونت بەو مانایەیە کە تۆ باشیت لەگەڵ مەرجەکانی خزمەتگوزارییەکانمان و ئێمە ',
                   style: kLoginTermsAndPrivacyStyle(size), // Custom style for terms and privacy text
                   textAlign: TextAlign.center,
                 ),
@@ -246,11 +246,11 @@ class _LoginViewState extends State<LoginView> {
                   },
                   child: RichText(
                     text: TextSpan(
-                      text: 'Don\'t have an account?',
+                      text: 'ئەکاونتت نییە؟',
                       style: kHaveAnAccountStyle(size), // Style for the text
                       children: [
                         TextSpan(
-                          text: " Sign up",
+                          text: " ناوت تۆمار بکە",
                           style: kLoginOrSignUpTextStyle(size), // Style for the sign-up link
                         ),
                       ],
@@ -285,35 +285,42 @@ class _LoginViewState extends State<LoginView> {
             // Navigate to your home page or another screen
           }
         },
-        child: const Text('Login', style: TextStyle(color: Colors.white, fontSize: 20.0)), // Button text
+        child: const Text('چوونەژوورەوە', style: TextStyle(color: Colors.white, fontSize: 20.0,fontFamily: 'schyler')), // Button text
       ),
     );
   }
 }
 
 // Styles for text elements
-TextStyle kLoginTitleStyle(Size size) => GoogleFonts.ubuntu(
-  fontSize: size.height * 0.060,
+TextStyle kLoginTitleStyle(Size size) => TextStyle(
+  fontFamily: 'schyler',
+
+  fontSize: 25,
   fontWeight: FontWeight.bold,
 );
 
-TextStyle kLoginSubtitleStyle(Size size) => GoogleFonts.ubuntu(
+TextStyle kLoginSubtitleStyle(Size size) => TextStyle(
+  fontFamily: 'schyler',
   fontSize: size.height * 0.030,
   color: Color(0XFF4CC3CF),
+  
 );
 
-TextStyle kLoginTermsAndPrivacyStyle(Size size) => GoogleFonts.ubuntu(
+TextStyle kLoginTermsAndPrivacyStyle(Size size) => TextStyle(
+  fontFamily: 'schyler',
   fontSize: 15,
   color: Colors.grey,
   height: 1.5,
 );
 
-TextStyle kHaveAnAccountStyle(Size size) => GoogleFonts.ubuntu(
+TextStyle kHaveAnAccountStyle(Size size) => TextStyle(
+  fontFamily: 'schyler',
   fontSize: size.height * 0.022,
   color: Colors.black,
 );
 
-TextStyle kLoginOrSignUpTextStyle(Size size) => GoogleFonts.ubuntu(
+TextStyle kLoginOrSignUpTextStyle(Size size) => TextStyle(
+  fontFamily: 'schyler',
   fontSize: size.height * 0.022,
   color: Color(0XFF4CC3CF),
   fontWeight: FontWeight.w500,

@@ -28,16 +28,18 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
     if (isInCart) {
       // Add item to cart
       final cartItem = CartItem(
-        name: widget.item['name'] ?? 'Product Name',
+        name: widget.item['name'] ?? 'ناوی بەرهەم',
         quantity: 1, // Default quantity for new items
         price: double.tryParse(widget.item['price'] ?? '0') ?? 0.0,
+        
       );
+
       CartManager().addItem(cartItem);
 
       // Show a Snackbar to confirm the item was added
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${widget.item['name']} added to cart'),
+          content: Text('${widget.item['name']} زیاد دەکرێت بۆ سەبەتە',style: TextStyle(fontFamily: 'schyler'),),
         ),
       );
     }
@@ -52,7 +54,7 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
     if (isFavorited) {
       // Add item to favorites
       final favoriteItem = FavoriteItem(
-        name: widget.item['name'] ?? 'Product Name',
+        name: widget.item['name'] ?? 'ناوی بەرهەم',
         image: widget.item['image'] ?? '',
       );
       FavoritesManager().addItem(favoriteItem);
@@ -60,7 +62,7 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
       // Show a Snackbar to confirm the item was added
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${widget.item['name']} added to favorites'),
+          content: Text('${widget.item['name']} زیادکرا بۆ بەشی حەزەکانت ',style: TextStyle(fontFamily: 'schyler'),),
         ),
       );
     } else {
@@ -138,7 +140,7 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
                     context: context,
                     builder: (context) {
                       return AlertDialog(
-                        title: Text('Rate this Product'),
+                        title: Text('ئەم بەرهەمە هەڵسەنگێنە',style: TextStyle(fontFamily: 'schyler'),),
                         content: buildStarRating(), // Use the star rating widget
                       );
                     },
@@ -167,21 +169,23 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
                   SizedBox(height: 16.0),
                   // Display the product name
                   Text(
-                    widget.item['name'] ?? 'Product Name',
+                    widget.item['name'] ?? 'ناوی بەرهەم',
                     style: TextStyle(
                       fontSize: 24.0,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
+                      fontFamily: 'schyler'
                     ),
                   ),
                   SizedBox(height: 8.0),
                   // Display the product price
                   Text(
-                    widget.item['price'] ?? 'Product Price',
+                    widget.item['price'] ?? 'نرخی بەرهەم',
                     style: TextStyle(
                       fontSize: 20.0,
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
+                      fontFamily: 'schyler'
                     ),
                   ),
                   SizedBox(height: 16.0),
@@ -204,8 +208,8 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
                 ),
               ),
               child: Text(
-                isInCart ? 'In Cart' : 'Add to Cart',
-                style: TextStyle(fontSize: 18.0, color: Colors.white),
+                isInCart ? 'لە سەبەتەدایە' : 'زیادکردن بۆ سەبەتە',
+                style: TextStyle(fontSize: 18.0, color: Colors.white,fontFamily: 'schyler'),
               ),
               onPressed: toggleCartStatus,
             ),

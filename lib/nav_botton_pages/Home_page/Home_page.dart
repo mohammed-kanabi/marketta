@@ -38,7 +38,17 @@ class HomePage extends StatelessWidget {
               title: Row(
                 children: [
                   Text(
-                    'Marketta',
+                    'M',
+                    style: TextStyle(
+                      fontFamily: 'CustomFont', // Custom font for the title
+                      fontWeight: FontWeight.bold,
+                      fontSize: 30,
+                      color: Colors.white, // Text color
+                    ),
+                  ),
+                  SizedBox(width:2),
+                   Text(
+                    'arketta',
                     style: TextStyle(
                       fontFamily: 'CustomFont', // Custom font for the title
                       fontWeight: FontWeight.bold,
@@ -88,8 +98,8 @@ class HomePage extends StatelessWidget {
                         );
                       },
                       decoration: InputDecoration(
-                        hintText: 'Search...',
-                        hintStyle: TextStyle(color: Colors.grey), // Hint text color
+                        hintText: 'گەڕان...',
+                        hintStyle: TextStyle(color: Colors.grey,fontFamily: 'schyler'), // Hint text color
                         prefixIcon: Icon(Icons.search, color: Colors.grey), // Icon inside the TextField
                         border: InputBorder.none, // No border for the TextField
                         contentPadding: EdgeInsets.symmetric(vertical: 15.0), // Padding inside the TextField

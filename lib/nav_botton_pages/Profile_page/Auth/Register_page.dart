@@ -64,10 +64,7 @@ class _SignUpViewState extends State<SignUpView> {
           title: Text(
             'Marketta',
             style: GoogleFonts.roboto(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-              color: Colors.white
-            ),
+                fontSize: 30, fontWeight: FontWeight.bold, color: Colors.white),
           ),
           centerTitle: true,
           backgroundColor: Color(0XFF4CC3CF),
@@ -127,7 +124,8 @@ class _SignUpViewState extends State<SignUpView> {
   Widget _buildMainBody(Size size, ThemeData theme) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: size.width > 600 ? MainAxisAlignment.center : MainAxisAlignment.start,
+      mainAxisAlignment:
+          size.width > 600 ? MainAxisAlignment.center : MainAxisAlignment.start,
       children: [
         size.width > 600
             ? Container()
@@ -141,7 +139,7 @@ class _SignUpViewState extends State<SignUpView> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: Text(
-            'Sign Up',
+            'ناوت تۆمار بکە',
             style: kLoginTitleStyle(size), // Custom style for title
           ),
         ),
@@ -149,7 +147,7 @@ class _SignUpViewState extends State<SignUpView> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           child: Text(
-            'Create Account',
+            'دروستکردنی ئەکاونت',
             style: kLoginSubtitleStyle(size), // Custom style for subtitle
           ),
         ),
@@ -167,14 +165,14 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: nameController,
                           icon: IconlyBold.profile,
-                          hintText: 'Username',
+                          hintText: 'ناوی بەکارهێنەر',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter username';
+                              return 'تکایە ناوی بەکارهێنەر دابنێ';
                             } else if (value.length < 4) {
-                              return 'At least enter 4 characters';
+                              return 'بەلایەنی کەمەوە ٤ پیت دابنێ';
                             } else if (value.length > 13) {
-                              return 'Maximum character is 13';
+                              return 'زۆرترین پیت١٣ یە';
                             }
                             return null;
                           },
@@ -182,10 +180,10 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: emailController,
                           icon: FeatherIcons.mail,
-                          hintText: 'Gmail',
+                          hintText: 'ئیمێڵ',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter email';
+                              return 'تکایە ئیمەیڵ دابنێ';
                             } else if (!value.endsWith('@gmail.com')) {
                               return 'Please enter a valid Gmail address';
                             }
@@ -195,12 +193,14 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: passwordController,
                           icon: Icons.lock_open,
-                          hintText: 'Password',
+                          hintText: ' وشەی نهێنی',
                           obscureText: _isObscure,
                           suffixIcon: IconButton(
                             icon: Icon(
                               color: Color(0XFF4CC3CF),
-                              _isObscure ? Icons.visibility : Icons.visibility_off,
+                              _isObscure
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
                             ),
                             onPressed: () {
                               setState(() {
@@ -210,11 +210,11 @@ class _SignUpViewState extends State<SignUpView> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter some text';
+                              return ' وشەی نهێنی داخل بکە';
                             } else if (value.length < 7) {
-                              return 'At least enter 6 characters';
+                              return 'بەلایەنی کەمەوە ۸ پیت دابنێ';
                             } else if (value.length > 13) {
-                              return 'Maximum character is 13';
+                              return 'زۆرترین پیت١٣ یە';
                             }
                             return null;
                           },
@@ -222,12 +222,12 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: phoneController,
                           icon: FeatherIcons.phone,
-                          hintText: 'Phone Number',
+                          hintText: 'ژمارەی تەلەفۆن',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter phone number';
+                              return 'تکایە ژمارەی تەلەفۆن داخڵ بکە';
                             } else if (value.length < 10) {
-                              return 'Phone number must be at least 10 digits';
+                              return 'ژمارەی تەلەفۆن دەبێت بەلایەنی کەمەوە ١٠ ژمارە بێت';
                             }
                             return null;
                           },
@@ -235,12 +235,12 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: ageController,
                           icon: Icons.calendar_month_outlined,
-                          hintText: 'Age',
+                          hintText: 'تەمەن',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter age';
+                              return 'تکایە تەمەن بنووسە';
                             } else if (int.tryParse(value) == null) {
-                              return 'Please enter a valid age';
+                              return 'تکایە تەمەنێکی دروست بنووسە';
                             }
                             return null;
                           },
@@ -248,10 +248,10 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: shopNameController,
                           icon: Icons.store_outlined,
-                          hintText: 'Shop Name',
+                          hintText: 'ناوی دوکان',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter shop name';
+                              return 'تکایە ناوی دوکانەکە بنووسە';
                             }
                             return null;
                           },
@@ -259,18 +259,22 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: shopTypeController,
                           icon: Icons.category_outlined,
-                          hintText: 'Shop Type',
+                          hintText: 'جۆری دوکان',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter shop type';
+                              return 'تکایە جۆری دوکانەکە بنووسە';
                             }
                             return null;
                           },
                         ),
                         _buildDropdownFormField(
                           value: selectedCity,
-                          items: ['New York', 'Los Angeles', 'Chicago'], // Add your city options here
-                          hint: 'Select City',
+                          items: [
+                            'دهۆک',
+                            'هەولێر',
+                            'سلێمانی'
+                          ], // Add your city options here
+                          hint: 'شارێک هەڵبژێرە',
                           onChanged: (value) {
                             setState(() {
                               selectedCity = value;
@@ -279,8 +283,12 @@ class _SignUpViewState extends State<SignUpView> {
                         ),
                         _buildDropdownFormField(
                           value: selectedTown,
-                          items: ['Downtown', 'Suburb', 'Outskirts'], // Add your town options here
-                          hint: 'Select Town',
+                          items: [
+                            'ڕێزان',
+                            'بارزان',
+                             'سۆلاڤ'
+                          ], // Add your town options here
+                          hint: 'شارۆچکە هەڵبژێرە',
                           onChanged: (value) {
                             setState(() {
                               selectedTown = value;
@@ -290,10 +298,10 @@ class _SignUpViewState extends State<SignUpView> {
                         _buildTextFormField(
                           controller: streetController,
                           icon: Icons.streetview_outlined,
-                          hintText: 'Street',
+                          hintText: 'شەقام',
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter street';
+                              return 'تکایە ناوی شەقام بنووسە';
                             }
                             return null;
                           },
@@ -311,8 +319,9 @@ class _SignUpViewState extends State<SignUpView> {
                             ),
                             Expanded(
                               child: Text(
-                                'I accept the terms and conditions',
-                                style: theme.textTheme.bodyMedium,
+                                'مەرج و ڕێساکان قبوڵ دەکەم',
+                                style: TextStyle(fontFamily: 'schyler'),
+                                
                               ),
                             ),
                           ],
@@ -322,7 +331,8 @@ class _SignUpViewState extends State<SignUpView> {
                           width: double.infinity,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              padding: EdgeInsets.symmetric(vertical: 16), backgroundColor: Color(0XFF4CC3CF),
+                              padding: EdgeInsets.symmetric(vertical: 16),
+                              backgroundColor: Color(0XFF4CC3CF),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30),
                               ),
@@ -333,11 +343,12 @@ class _SignUpViewState extends State<SignUpView> {
                               }
                             },
                             child: Text(
-                              'Sign Up',
+                              'ناوت تۆمار بکە',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
+                                fontFamily: 'schyler'
                               ),
                             ),
                           ),
@@ -347,21 +358,23 @@ class _SignUpViewState extends State<SignUpView> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Already have an account?',
-                              style: theme.textTheme.bodyMedium,
+                              'پێشتر ئەکاونتت هەبووە؟',style: TextStyle(fontFamily: 'schyler'),
+                              
                             ),
                             TextButton(
                               onPressed: () {
                                 Navigator.push(
                                   context,
-                                  MaterialPageRoute(builder: (context) => const LoginView()),
+                                  MaterialPageRoute(
+                                      builder: (context) => const LoginView()),
                                 );
                               },
                               child: Text(
-                                'Login',
+                                'چوونەژوورەوە',
                                 style: TextStyle(
                                   color: Color(0XFF4CC3CF),
                                   fontWeight: FontWeight.bold,
+                                  fontFamily: 'schyler'
                                 ),
                               ),
                             ),
@@ -396,6 +409,7 @@ class _SignUpViewState extends State<SignUpView> {
         decoration: InputDecoration(
           prefixIcon: Icon(icon, color: Color(0XFF4CC3CF)),
           hintText: hintText,
+          hintStyle: TextStyle(fontFamily: 'schyler'),
           suffixIcon: suffixIcon,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(30),
@@ -418,8 +432,10 @@ class _SignUpViewState extends State<SignUpView> {
       child: DropdownButtonFormField<String>(
         value: value,
         decoration: InputDecoration(
-          prefixIcon: Icon(Icons.location_city_outlined, color: Color(0XFF4CC3CF)),
+          prefixIcon:
+              Icon(Icons.location_city_outlined, color: Color(0XFF4CC3CF)),
           hintText: hint,
+          hintStyle: TextStyle(fontFamily: 'schyler'),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(30),
           ),

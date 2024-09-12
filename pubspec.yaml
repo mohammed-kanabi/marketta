@@ -44,7 +44,7 @@ dependencies:
   navigation_view: ^1.0.6 
   google_fonts: ^6.2.1
   flutter_feather_icons: ^2.0.0+1
-
+  flutter_kurdish_localization: ^1.1.2
  
   
 
@@ -75,7 +75,7 @@ flutter:
   assets:
     - assets/logo/
     - assets/animation/
-    
+    - assets/images/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

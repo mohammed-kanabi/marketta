@@ -17,8 +17,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         preferredSize: Size.fromHeight(60.0), // Adjust the height of the AppBar
         child: AppBar(
           title: Text(
-            'Change Password',
-            style: TextStyle(color: Colors.white),
+            'گۆڕینی وشەی نهێنی',
+            style: TextStyle(color: Colors.white, fontFamily: 'schyler'),
           ),
           centerTitle: true,
           elevation: 0, // Remove shadow from AppBar
@@ -47,10 +47,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               controller: oldPasswordController,
               obscureText: true, // Hide the text input
               decoration: InputDecoration(
-                labelText: 'Enter Old Password',
-                labelStyle: TextStyle(color: Colors.grey[500]),
+                labelText: 'وشەی نهێنی کۆن داخڵ بکە',
+                labelStyle: TextStyle(color: Colors.grey[500],fontFamily: 'schyler'),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(25.0), // Add border radius
+                  borderRadius:
+                      BorderRadius.circular(25.0), // Add border radius
                   borderSide: BorderSide(
                     color: Color(0XFF4CC3CF), // Border color
                     width: 1.0, // Border width
@@ -64,7 +65,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(25.0), // Add border radius
+                  borderRadius:
+                      BorderRadius.circular(25.0), // Add border radius
                   borderSide: BorderSide(
                     color: Color(0XFF4CC3CF), // Border color when focused
                     width: 2.0, // Border width when focused
@@ -78,26 +80,34 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               controller: newPasswordController,
               obscureText: true, // Hide the text input
               decoration: InputDecoration(
-                labelText: 'Enter New Password',
-                labelStyle: TextStyle(color: Colors.grey[500]),
+                labelText: 'وشەی نهێنی نوێ داخڵ بکە',
+                labelStyle: TextStyle(color: Colors.grey[500],fontFamily: 'schyler'),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(25.0), // Add border radius
+                  borderRadius:
+                      BorderRadius.circular(25.0), // Add border radius
                   borderSide: BorderSide(
-                    color: isPasswordValid ? Color(0XFF4CC3CF) : Colors.red, // Border color based on validation
+                    color: isPasswordValid
+                        ? Color(0XFF4CC3CF)
+                        : Colors.red, // Border color based on validation
                     width: 1.0,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25.0),
                   borderSide: BorderSide(
-                    color: isPasswordValid ? Color(0XFF4CC3CF) : Colors.red, // Border color when enabled
+                    color: isPasswordValid
+                        ? Color(0XFF4CC3CF)
+                        : Colors.red, // Border color when enabled
                     width: 1.0,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(25.0), // Add border radius
+                  borderRadius:
+                      BorderRadius.circular(25.0), // Add border radius
                   borderSide: BorderSide(
-                    color: isPasswordValid ? Color(0XFF4CC3CF) : Colors.red, // Border color when focused
+                    color: isPasswordValid
+                        ? Color(0XFF4CC3CF)
+                        : Colors.red, // Border color when focused
                     width: 2.0, // Border width when focused
                   ),
                 ),
@@ -116,22 +126,24 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
                 if (isPasswordValid) {
                   // Password is valid, proceed with submission
-                  print('Password is valid: $newPassword');
+                  print(':وشەی نهێنی دروستە $newPassword');
                   // Implement your logic to change the password
                 } else {
                   // Password is not valid, show message or print error
-                  print('You need to enter at least 8 characters with letters and numbers.');
+                  print(
+                      'پێویستە لانیکەم ٨ پیت بە پیت و ژمارە دابنێیت.');
                 }
               },
               child: Text(
-                'Submit New Password',
-                style: TextStyle(color: Colors.white),
+                'ناردنی وشەی نهێنی نوێ',
+                style: TextStyle(color: Colors.white,fontFamily: 'schyler'),
               ),
               style: ElevatedButton.styleFrom(
                 padding: EdgeInsets.symmetric(vertical: 16.0),
                 backgroundColor: Color(0XFF4CC3CF), // Button background color
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.0), // Add border radius
+                  borderRadius:
+                      BorderRadius.circular(12.0), // Add border radius
                 ),
               ),
             ),

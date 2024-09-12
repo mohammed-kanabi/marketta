@@ -33,10 +33,11 @@ class SearchCategoryPage extends StatelessWidget {
             ),
             title: Center(
               child: Text(
-                '$searchQuery Categories',
+                '$searchQuery ',
                 style: TextStyle(
                   color: Colors.white, // Text color
-                  fontSize: 20, // Text size
+                  fontSize: 25,
+                  fontFamily: 'schyler' // Text size
                 ),
               ),
             ),
@@ -48,8 +49,8 @@ class SearchCategoryPage extends StatelessWidget {
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: Colors.white, // Background color of the TextField
-                    hintText: 'Search...',
-                    hintStyle: TextStyle(color: Colors.grey, fontSize: 16.0), // Hint text style
+                    hintText: '...گەڕان',
+                    hintStyle: TextStyle(color: Colors.grey, fontSize: 16.0,fontFamily: 'schyler'), // Hint text style
                     prefixIcon: Icon(Icons.search, color: Colors.black), // Search icon
                     contentPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0), // Padding inside TextField
                     border: OutlineInputBorder(
@@ -108,8 +109,8 @@ class SearchCategoryPage extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            category['name'] ?? 'No name', // Display category name
-                            style: TextStyle(fontWeight: FontWeight.bold), // Text style
+                            category['name'] ?? 'هیچ ناوێک نییە', // Display category name
+                            style: TextStyle(fontWeight: FontWeight.bold,fontFamily: 'schyler',fontSize: 18), // Text style
                           ),
                         ),
                       ],
@@ -126,48 +127,48 @@ class SearchCategoryPage extends StatelessWidget {
 
   // Sample categories based on search query with images
   List<Map<String, String>> getCategoriesForQuery(String query) {
-    if (query == 'Food') {
+    if (query == 'خواردن') {
       return [
-        {'name': 'Canned Food', 'image': 'assets/pizza.png'},
-        {'name': 'Oil & Butters', 'image': 'assets/burger.png'},
-        {'name': 'Noodles & Pasta', 'image': 'assets/pasta.png'},
-        {'name': 'Sauces', 'image': 'assets/sandwich.png'},
-        {'name': 'Legumes', 'image': 'assets/sandwich.png'},
-        {'name': 'Grains', 'image': 'assets/sandwich.png'},
-        {'name': 'Dairy', 'image': 'assets/sandwich.png'},
-        {'name': 'Ready Food', 'image': 'assets/sandwich.png'},
+        {'name': 'خواردنی لە قوتووکراو', 'image': 'assets/images/cannedfood.jpg'},
+        {'name': 'ڕۆن و کەرە', 'image': 'assets/images/oil.jpg'},
+        {'name': 'نۆدلس و مەعکەرۆنی', 'image': 'assets/images/nodles.jpg'},
+        {'name': 'سۆسەکان', 'image':'assets/images/nodles.jpg'},
+        {'name': 'پاقلەمەنی', 'image': 'assets/images/sauc.jpg'},
+        {'name': 'دانەوێڵە', 'image': 'assets/images/nodles.jpg'},
+        {'name': 'بەرهەمی شیری', 'image': 'assets/images/nodles.jpg'},
+        {'name': 'خواردنی ئامادە', 'image': 'assets/images/nodles.jpg'},
       ];
     }
-    if (query == 'Detergents') {
+    if (query == 'پاککەرەوەکان') {
       return [
-        {'name': 'Cleaners', 'image': 'assets/pizza.png'},
-        {'name': 'Shampoos & Soaps', 'image': 'assets/burger.png'},
-        {'name': 'Sterilizers', 'image': 'assets/pasta.png'},
+        {'name': 'پاککەرەوەکان', 'image': 'assets/images/cleaner.jpg'},
+        {'name': 'شامپۆ و سابون', 'image': 'assets/images/shampo.jpg'},
+        {'name': 'تەعقیمکەرەکان', 'image': 'assets/images/cleaner.jpg'},
       ];
     }
-    if (query == 'Drinks') {
+    if (query == 'خواردنەوەکان') {
       return [
-        {'name': 'Energy Drinks', 'image': 'assets/water.png'},
-        {'name': 'Soft Drinks', 'image': 'assets/juice.png'},
-        {'name': 'Coffee & Tea', 'image': 'assets/coffee.png'},
-        {'name': 'Juices', 'image': 'assets/tea.png'},
+        {'name': 'خواردنەوە وزەبەخشەکان', 'image': 'assets/images/energy.jpg'},
+        {'name': 'خواردنەوە گازییەکان', 'image':  'assets/images/energy.jpg'},
+        {'name': 'قاوە و چا', 'image':  'assets/images/energy.jpg'},
+        {'name': 'شەربەتەکان', 'image':  'assets/images/energy.jpg'},
       ];
     }
-    if (query == 'Sweets') {
+    if (query == 'شیرینیەکان') {
       return [
-        {'name': 'Nestles', 'image': 'assets/chocolate.png'},
-        {'name': 'Candies', 'image': 'assets/candy.png'},
+        {'name': 'نەستەلەکان', 'image':  'assets/images/sweets.jpg'},
+        {'name': 'شیرینی', 'image':'assets/images/sweets.jpg'},
       ];
     }
-    if (query == 'Milk') {
+    if (query == 'شیر') {
       return [
-        {'name': 'Baby Milk', 'image': 'assets/chips.png'},
+        {'name': 'شیری منداڵ', 'image': 'assets/images/babymilk.jpg'},
       ];
     }
-    if (query == 'Tissues') {
+    if (query == 'کلێنکسەکان') {
       return [
-        {'name': 'Normal Tissues', 'image': 'assets/soda.png'},
-        {'name': 'Toilet Tissues', 'image': 'assets/tea.png'},
+        {'name': 'کلێنکسە ئاساییەکان', 'image': 'assets/images/normaltissues.jpg'},
+        {'name': 'کلێنکسی توالێت', 'image': 'assets/images/normaltissues.jpg'},
       ];
     }
     

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:marketta/nav_botton_pages/Categories_page/Category_item_view.dart';
 
 class VerticalCategory extends StatefulWidget {
   @override
@@ -6,25 +7,25 @@ class VerticalCategory extends StatefulWidget {
 }
 
 class _VerticalCategoryState extends State<VerticalCategory> {
-  int selectedCategoryIndex = 0; // Tracks the currently selected category index
-  String selectedCategory = 'Drinks'; // Default selected category
+  int selectedCategoryIndex = 0;
+  String selectedCategory = 'خواردنەوەکان'; // Default category
 
   final List<String> categories = [
-    'Drinks',
-    'Detergents',
-    'Food',
-    'Sweets',
-    'Tissues',
-    'Milk'
+    'خواردنەوەکان',
+    'پاککەرەوەکان',
+    'خواردن',
+    'شیرینیەکان',
+    'کلێنکسەکان',
+    'شیر'
   ];
 
   final Map<String, String> categoryImages = {
-    'Drinks': 'assets/images/drink1.jpg',
-    'Detergents': 'assets/images/deter2.jpg',
-    'Food': 'assets/images/food.jpg',
-    'Sweets': 'assets/images/sweet1.jpg',
-    'Tissues': 'assets/images/Tissues1.jpg',
-    'Milk': 'assets/images/milk1.jpg',
+    'خواردنەوەکان': 'assets/images/drink1.jpg',
+    'پاککەرەوەکان': 'assets/images/cleaner.jpg',
+    'خواردن': 'assets/images/food.jpg',
+    'شیرینیەکان': 'assets/images/sweet1.jpg',
+    'کلێنکسەکان': 'assets/images/Tissues1.jpg',
+    'شیر': 'assets/images/milk1.jpg',
   };
 
   @override
@@ -36,24 +37,30 @@ class _VerticalCategoryState extends State<VerticalCategory> {
           children: [
             Row(
               children: [
-                // Left ListView section with categories
+                // Left ListView section with additional padding
                 Container(
-                  width: MediaQuery.of(context).size.width * 0.3, // Adjust the width of the ListView container
+                  width: MediaQuery.of(context).size.width *
+                      0.3, // Adjust the width as needed
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0), // Add padding around the ListView
+                    padding: const EdgeInsets.all(
+                        8.0), // Padding around the ListView
                     child: ListView.builder(
-                      shrinkWrap: true, // Ensure ListView only takes up needed vertical space
-                      itemCount: categories.length, // Number of categories
+                      shrinkWrap:
+                          true, // Allow the ListView to take up only as much vertical space as needed
+                      itemCount: categories.length,
                       itemBuilder: (context, index) {
                         return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0), // Add vertical padding between items
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 8.0), // Padding around each item
                           child: CategoryItem(
-                            imagePath: 'assets/images/mahmud.jpg', // Placeholder image for each category
-                            label: categories[index], // Category label
+                            imagePath: categoryImages[categories[index]] ??
+                                'assets/images/placeholder.jpg',
+                            label: categories[index],
+                            
                             onTap: () {
                               setState(() {
-                                selectedCategoryIndex = index; // Update selected category index
-                                selectedCategory = categories[index]; // Update selected category
+                                selectedCategoryIndex = index;
+                                selectedCategory = categories[index];
                               });
                             },
                           ),
@@ -62,20 +69,22 @@ class _VerticalCategoryState extends State<VerticalCategory> {
                     ),
                   ),
                 ),
-                // Right expanded area for displaying items in the selected category
+                // Right expanded area for content with additional padding
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0), // Add padding around the content area
-                    child: CategoryItemsView(category: selectedCategory), // Display items based on selected category
+                    padding: const EdgeInsets.all(
+                        8.0), // Padding around the content area
+                    child: CategoryItemsView(category: selectedCategory),
                   ),
                 ),
               ],
             ),
-            // Vertical line separating the ListView and content area
+            // Vertical line positioned between the ListView and the content
             Positioned(
-              left: MediaQuery.of(context).size.width * 0.3, // Position the vertical line after the ListView
-              top: kToolbarHeight, // Start the line below the AppBar
-              bottom: 0, // Extend the line to the bottom of the screen
+              left: MediaQuery.of(context).size.width *
+                  0.3, // Adjust position for the vertical line
+              top: kToolbarHeight, // Start below the AppBar
+              bottom: 0,
               child: Container(
                 width: 2, // Width of the vertical line
                 color: Colors.grey, // Color of the vertical line
@@ -89,27 +98,29 @@ class _VerticalCategoryState extends State<VerticalCategory> {
 }
 
 class CategoryItem extends StatelessWidget {
-  final String imagePath; // Image path for the category
-  final String label; // Label for the category
-  final VoidCallback onTap; // Callback when the category is tapped
-  final double size; // Size of the category item
+  final String imagePath;
+  final String label;
+  final VoidCallback onTap;
+  final double size;
+ 
 
   CategoryItem({
     required this.imagePath,
     required this.label,
     required this.onTap,
-    this.size = 100.0, // Default size of the category item
+    this.size = 100.0, // Adjust the size as needed
+    
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap, // Trigger the onTap callback when the item is tapped
+      onTap: onTap,
       child: Column(
         children: [
-          Image.asset(imagePath, width: size, height: size), // Display the category image
-          SizedBox(height: 8), // Add space between the image and label
-          Text(label, style: TextStyle(fontSize: 16)), // Display the category label
+          Image.asset(imagePath, width: size, height: size, fit: BoxFit.cover),
+          SizedBox(height: 8),
+          Text(label, style: TextStyle(fontSize: 16,fontFamily: 'schyler')),
         ],
       ),
     );

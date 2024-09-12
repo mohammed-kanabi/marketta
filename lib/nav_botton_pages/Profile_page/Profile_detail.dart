@@ -15,7 +15,7 @@ class ProfileDetail extends StatefulWidget {
 
 class _ProfileDetailState extends State<ProfileDetail> {
   // Variable to keep track of selected language
-  String _selectedLanguage = 'English'; // Default selected language
+  String _selectedLanguage = 'ئینگلیزی'; // Default selected language
 
   // Variable to manage the display of delete confirmation dialog
   bool _showDeleteConfirmation = false; // Show or hide delete confirmation
@@ -33,7 +33,9 @@ class _ProfileDetailState extends State<ProfileDetail> {
               children: [
                 _buildProfileOption(
                   icon: Icons.lock_outline,
-                  title: 'Login',
+                  title: 'چوونەژوورەوە',
+                
+                  
                   onTap: () {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (context) => LoginView()));
@@ -41,7 +43,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                 ),
                 _buildProfileOption(
                   icon: Icons.lock_outline,
-                  title: 'Change Password',
+                  title: 'گۆڕینی وشەی نهێنی',
                   onTap: () {
                     Navigator.push(
                         context,
@@ -51,7 +53,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                 ),
                 _buildProfileOption(
                   icon: Icons.shopping_bag_outlined,
-                  title: 'My Orders',
+                  title: 'داواکاریەکانم',
                   onTap: () {
                     Navigator.push(
                         context,
@@ -61,14 +63,14 @@ class _ProfileDetailState extends State<ProfileDetail> {
                 ),
                 _buildProfileOption(
                   icon: Icons.location_on_outlined,
-                  title: 'Delivery Locations',
+                  title: 'شوێنەکانی گەیاندن',
                   onTap: () {
                     // Add navigation to Delivery Locations screen
                   },
                 ),
                 _buildProfileOption(
                   icon: Icons.delete_outline,
-                  title: 'Delete Account',
+                  title: 'سڕینەوەی ئەکاونت',
                   onTap: () {
                     setState(() {
                       _showDeleteConfirmation = true; // Show the confirmation dialog
@@ -77,7 +79,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                 ),
                 _buildProfileOption(
                   icon: Icons.favorite_border,
-                  title: 'My Favourites',
+                  title: 'بەرهەمە دڵخوازەکانم',
                   onTap: () {
                     Navigator.push(
                         context,
@@ -87,7 +89,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                 ),
                 _buildProfileOption(
                   icon: Icons.language,
-                  title: 'Change Language',
+                  title: 'زمان بگۆڕە',
                   onTap: () {
                     _showLanguageBottomSheet(context);
                   },
@@ -147,6 +149,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
               fontWeight: FontWeight.bold,
               fontSize: 18.0, // Increased text size
               color: Colors.black87,
+              fontFamily: 'schyler'
             ),
           ),
           trailing: Icon(Icons.arrow_forward_ios, size: 20, color: Colors.grey), // Increased size of the trailing icon
@@ -177,11 +180,12 @@ class _ProfileDetailState extends State<ProfileDetail> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Do you want to delete your account?',
+              'دەتەوێت ئەکاونتەکەت بسڕیتەوە؟',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,
+                fontFamily: 'schyler'
               ),
               textAlign: TextAlign.center,
             ),
@@ -195,7 +199,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                       _showDeleteConfirmation = false; // Hide the confirmation dialog
                     });
                   },
-                  child: Text('No', style: TextStyle(color: Colors.white)),
+                  child: Text('نەخێر', style: TextStyle(color: Colors.white,fontFamily: 'schyler')),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green, // Button color
                   ),
@@ -203,7 +207,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                 ElevatedButton(
                   onPressed: () {
                     // Handle account deletion here
-                    print('Account deleted');
+                    print('ئەکاونتەکە سڕایەوە');
                     setState(() {
                       _showDeleteConfirmation = false; // Hide the confirmation dialog
                     });
@@ -215,7 +219,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                       (route) => false, // Remove all previous routes
                     );
                   },
-                  child: Text('Yes', style: TextStyle(color: Colors.white)),
+                  child: Text('بەڵێ', style: TextStyle(color: Colors.white)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.red, // Button color
                   ),
@@ -239,16 +243,17 @@ class _ProfileDetailState extends State<ProfileDetail> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Select Language',
+                'زمانێک هەڵبژێرە',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 18.0,
+                  fontFamily: 'schyler'
                 ),
               ),
               SizedBox(height: 20),
-              _buildLanguageOption('English'),
-              _buildLanguageOption('Spanish'),
-              _buildLanguageOption('French'),
+              _buildLanguageOption('ئینگلیزی'),
+              _buildLanguageOption('کوردی'),
+              _buildLanguageOption('عەڕەبی'),
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -257,7 +262,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
                     onPressed: () {
                       Navigator.pop(context); // Close the bottom sheet
                     },
-                    child: Text('Close', style: TextStyle(color: Colors.white)),
+                    child: Text('داخستن', style: TextStyle(color: Colors.white,fontFamily: 'schyler')),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red, // Button color
                     ),
@@ -266,10 +271,10 @@ class _ProfileDetailState extends State<ProfileDetail> {
                     onPressed: () {
                       // Add your apply logic here
                       // For example, save the selected language or update the UI
-                      print('Selected Language: $_selectedLanguage');
+                      print(':زمانی هەڵبژێردراو$_selectedLanguage');
                       Navigator.pop(context); // Close the bottom sheet
                     },
-                    child: Text('Apply', style: TextStyle(color: Colors.white)),
+                    child: Text('جێبەجێکردن', style: TextStyle(color: Colors.white,fontFamily: 'schyler')),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green, // Button color
                     ),
@@ -286,7 +291,7 @@ class _ProfileDetailState extends State<ProfileDetail> {
   // Widget to build each language option in the bottom sheet
   Widget _buildLanguageOption(String language) {
     return RadioListTile<String>(
-      title: Text(language),
+      title: Text(language,style: TextStyle(fontFamily: 'schyler'),),
       value: language,
       groupValue: _selectedLanguage,
       onChanged: (String? value) {

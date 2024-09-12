@@ -1,92 +1,104 @@
 import 'package:flutter/material.dart';
 
-class SearchPage extends StatelessWidget {
+class SearchPage extends StatefulWidget {
+  @override
+  _SearchPageState createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+  // Default selected values (placeholders)
+  String _selectedCategory = 'هەڵبژاردنی بەش';
+  String _selectedType = 'هەڵبژاردنی جۆر';
+  String _selectedCompany = 'هەڵبژاردنی کۆمپانیا';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: Size.fromHeight(180.0), // Increased height for a larger AppBar
+        preferredSize: Size.fromHeight(180.0),
         child: Container(
           decoration: BoxDecoration(
-            color: Color(0XFF4CC3CF), // Background color for the AppBar
+            color: Color(0XFF4CC3CF),
             borderRadius: BorderRadius.vertical(
-              bottom: Radius.circular(30.0), // Rounded corners at the bottom of the AppBar
+              bottom: Radius.circular(30.0),
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.2), // Shadow color
-                spreadRadius: 2, // Shadow spread
-                blurRadius: 5, // Shadow blur
-                offset: Offset(0, 3), // Shadow offset
+                color: Colors.black.withOpacity(0.2),
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: Offset(0, 3),
               ),
             ],
           ),
           child: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.only(top: 10.0), // Padding for top alignment
+              padding: const EdgeInsets.only(top: 10.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0), // Left padding for the back button
+                    padding: const EdgeInsets.only(left: 10.0),
                     child: Container(
-                      width: 40.0, // Width of the circular background
-                      height: 40.0, // Height of the circular background
+                      width: 40.0,
+                      height: 40.0,
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle, // Circular shape for the button
-                        color: Colors.white, // Background color for the button
+                        shape: BoxShape.circle,
+                        color: Colors.white,
                       ),
                       child: IconButton(
-                        icon: Icon(Icons.arrow_back, color: Colors.black), // Back icon color
+                        icon: Icon(Icons.arrow_back, color: Colors.black),
                         onPressed: () {
-                          Navigator.pop(context); // Navigate back on press
+                          Navigator.pop(context);
                         },
                       ),
                     ),
                   ),
-                  SizedBox(height: 15.0), // Space between back button and title
+                  SizedBox(height: 15.0),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: Center(
                       child: Text(
-                        'Search',
+                        'گەڕان',
                         style: TextStyle(
-                          color: Colors.white, // Title color
-                          fontSize: 30.0, // Title font size
-                          fontWeight: FontWeight.bold, // Title font weight
+                          color: Colors.white,
+                          fontSize: 30.0,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: 'schyler',
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: 15.0), // Space between title and search bar
+                  SizedBox(height: 15.0),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: TextField(
                       decoration: InputDecoration(
-                        hintText: 'Search...', // Placeholder text
+                        hintText: '...گەڕان',
                         hintStyle: TextStyle(
-                          color: Colors.grey.shade600, // Placeholder text color
-                          fontSize: 16.0, // Placeholder text font size
+                          color: Colors.grey.shade600,
+                          fontSize: 16.0,
+                          fontFamily: 'schyler'
                         ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30.0), // Rounded corners for the search bar
+                          borderRadius: BorderRadius.circular(30.0),
                           borderSide: BorderSide.none,
                         ),
                         filled: true,
-                        fillColor: Colors.white, // Background color of the search bar
+                        fillColor: Colors.white,
                         contentPadding: EdgeInsets.symmetric(
-                          vertical: 12.0, // Vertical padding inside the search bar
-                          horizontal: 20.0, // Horizontal padding inside the search bar
+                          vertical: 12.0,
+                          horizontal: 20.0,
                         ),
-                        prefixIcon: Icon(Icons.search, color: Colors.grey.shade600), // Search icon
+                        prefixIcon: Icon(Icons.search, color: Colors.grey.shade600),
                         suffixIcon: IconButton(
-                          icon: Icon(Icons.filter_3_rounded, color: Colors.grey.shade600), // Filter icon
+                          icon: Icon(Icons.filter_3_rounded, color: Colors.grey.shade600),
                           onPressed: () {
                             showModalBottomSheet(
                               context: context,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(25.0), // Rounded corners for bottom sheet
+                                  top: Radius.circular(25.0),
                                 ),
                               ),
                               builder: (context) {
@@ -99,31 +111,51 @@ class SearchPage extends StatelessWidget {
                                       Container(
                                         padding: const EdgeInsets.symmetric(vertical: 12.0),
                                         child: Text(
-                                          'Search Filters',
+                                          'فلتەرەکانی گەڕان',
                                           style: TextStyle(
-                                            fontSize: 20.0, // Filter title font size
-                                            fontWeight: FontWeight.bold, // Filter title font weight
-                                            color: Colors.blue, // Filter title color
+                                            fontSize: 20.0,
+                                            fontWeight: FontWeight.bold,
+                                            color: Color(0XFF4CC3CF),
+                                            fontFamily: 'schyler'
                                           ),
                                           textAlign: TextAlign.center,
                                         ),
                                       ),
+                                       SizedBox(height: 20),
                                       _buildDropdown(
                                         context,
-                                        'Choose Category',
-                                        ['Choose Category', 'Category 1', 'Category 2', 'Category 3'],
+                                        'هەڵبژاردنی بەش',
+                                        ['هەڵبژاردنی بەش', 'خواردنەوەکان', 'پاککەرەوەکان',  'خواردن','شیرینیەکان', 'شیر', 'کلێنکسەکان'],
+                                        _selectedCategory,
+                                        (newValue) {
+                                          setState(() {
+                                            _selectedCategory = newValue!;
+                                          });
+                                        },
                                       ),
                                       SizedBox(height: 20),
                                       _buildDropdown(
                                         context,
-                                        'Choose Subcategory',
-                                        ['Choose Subcategory', 'Subcategory 1', 'Subcategory 2', 'Subcategory 3'],
+                                        'هەڵبژاردنی جۆر',
+                                        ['هەڵبژاردنی جۆر', 'خواردنەوە وزەبەخشەکان','خواردنەوە گازییەکان', 'خواردنی لە قوتووکراو', 'کلێنکسە ئاساییەکان'],
+                                        _selectedType,
+                                        (newValue) {
+                                          setState(() {
+                                            _selectedType = newValue!;
+                                          });
+                                        },
                                       ),
                                       SizedBox(height: 20),
                                       _buildDropdown(
                                         context,
-                                        'Choose Company',
-                                        ['Choose Company', 'Company 1', 'Company 2', 'Company 3'],
+                                        'هەڵبژاردنی کۆمپانیا',
+                                        ['هەڵبژاردنی کۆمپانیا', 'ئەسپی ڕەش', 'ئاڵتون سا', 'کاروانچی', 'مەحمود'],
+                                        _selectedCompany,
+                                        (newValue) {
+                                          setState(() {
+                                            _selectedCompany = newValue!;
+                                          });
+                                        },
                                       ),
                                       SizedBox(height: 20),
                                       Row(
@@ -131,15 +163,15 @@ class SearchPage extends StatelessWidget {
                                         children: [
                                           ElevatedButton(
                                             onPressed: () {
-                                              Navigator.pop(context); // Close the bottom sheet
+                                              Navigator.pop(context);
                                             },
-                                            child: Text('Close'),
+                                            child: Text('داخستن',style: TextStyle(fontFamily: 'schyler'),),
                                             style: ElevatedButton.styleFrom(
-                                              foregroundColor: Colors.white, // Text color for the button
-                                              backgroundColor: Colors.red, // Background color for the button
-                                              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0), // Button padding
+                                              foregroundColor: Colors.white,
+                                              backgroundColor: Colors.red,
+                                              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
                                               shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(10.0), // Button border radius
+                                                borderRadius: BorderRadius.circular(10.0),
                                               ),
                                             ),
                                           ),
@@ -147,13 +179,13 @@ class SearchPage extends StatelessWidget {
                                             onPressed: () {
                                               // Apply filter logic here
                                             },
-                                            child: Text('Apply'),
+                                            child: Text('جێبەجێکردن',style: TextStyle(fontFamily: 'schyler'),),
                                             style: ElevatedButton.styleFrom(
-                                              foregroundColor: Colors.white, // Text color for the button
-                                              backgroundColor: Colors.green, // Background color for the button
-                                              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0), // Button padding
+                                              foregroundColor: Colors.white,
+                                              backgroundColor: Colors.green,
+                                              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
                                               shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(10.0), // Button border radius
+                                                borderRadius: BorderRadius.circular(10.0),
                                               ),
                                             ),
                                           ),
@@ -175,45 +207,49 @@ class SearchPage extends StatelessWidget {
           ),
         ),
       ),
-      body: Container(), // Body content of the page (currently empty)
+      body: Container(),
     );
   }
 
-  Widget _buildDropdown(BuildContext context, String defaultValue, List<String> options) {
+  Widget _buildDropdown(
+    BuildContext context,
+    String hint,
+    List<String> options,
+    String selectedValue,
+    ValueChanged<String?> onChanged,
+  ) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.blue, // Background color for the dropdown
-        borderRadius: BorderRadius.circular(15.0), // Border radius for the dropdown
+        color: Colors.blue,
+        borderRadius: BorderRadius.circular(15.0),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2), // Shadow color
-            spreadRadius: 2, // Shadow spread
-            blurRadius: 5, // Shadow blur
-            offset: Offset(0, 3), // Shadow offset
+            color: Colors.black.withOpacity(0.2),
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
           ),
         ],
       ),
       child: DropdownButtonFormField<String>(
         decoration: InputDecoration(
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(15.0), // Rounded corners for the dropdown
+            borderRadius: BorderRadius.circular(15.0),
             borderSide: BorderSide.none,
           ),
           filled: true,
-          fillColor: Colors.white, // Background color of the dropdown
+          fillColor: Colors.white,
           contentPadding: EdgeInsets.symmetric(
-            vertical: 12.0, // Vertical padding inside the dropdown
-            horizontal: 15.0, // Horizontal padding inside the dropdown
+            vertical: 12.0,
+            horizontal: 15.0,
           ),
         ),
-        value: defaultValue, // Default value displayed
-        onChanged: (String? newValue) {
-          // Handle selection changes here
-        },
+        value: selectedValue,
+        onChanged: onChanged,
         items: options.map<DropdownMenuItem<String>>((String value) {
           return DropdownMenuItem<String>(
             value: value,
-            child: Text(value), // Display item text
+            child: Text(value),
           );
         }).toList(),
       ),

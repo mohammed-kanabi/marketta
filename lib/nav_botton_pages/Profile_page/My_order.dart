@@ -9,11 +9,12 @@ class MyOrdersPage extends StatelessWidget {
     final orders = OrderManager().orders;
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'My Orders',
-          style: TextStyle(color: Colors.white), // Text color for the AppBar title
+          'داواکاریەکانم',
+          style: TextStyle(color: Colors.white,fontFamily: 'schyler'), // Text color for the AppBar title
         ),
         backgroundColor: Color(0XFF4CC3CF), // Background color for the AppBar
         shape: RoundedRectangleBorder(
@@ -31,14 +32,14 @@ class MyOrdersPage extends StatelessWidget {
                   return Card(
                     margin: EdgeInsets.symmetric(vertical: 8.0), // Margin for the Card
                     child: ListTile(
-                      title: Text('Order ${index + 1}'), // Title of the ListTile
+                      title: Text('داواکاری ${index + 1}',style: TextStyle(fontFamily: 'schyler'),), // Title of the ListTile
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: order.items.map((item) {
                           return Text('${item.name} x ${item.quantity}'); // Display each item in the order
                         }).toList(),
                       ),
-                      trailing: Text('Total: ${order.totalPrice.toStringAsFixed(2)} IQD'), // Total price of the order
+                      trailing: Text(':کۆی گشتی ${order.totalPrice.toStringAsFixed(2)} IQD',style: TextStyle(fontFamily: 'schyler'),), // Total price of the order
                     ),
                   );
                 },
@@ -48,13 +49,15 @@ class MyOrdersPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Image.asset(
-                      'assets/images/empty.jpg', // Placeholder image when no orders are available
-                      width: 150,
-                      height: 150,
+                      'assets/images/empty1.jpg', // Placeholder image when no orders are available
+                      width: 200,
+                      height: 200,
+                      
                     ),
-                    SizedBox(height: 16.0), // Spacing between image and other content
-                    // Optionally add a text widget here to indicate no orders are present
+                    SizedBox(height: 16.0), 
+                  Center(child: Text('داواکاری نیە',style: TextStyle(fontFamily: 'schyler'),))
                   ],
+
                 ),
               ),
       ),
