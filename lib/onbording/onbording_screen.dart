@@ -1,6 +1,7 @@
 // Import necessary packages
 import 'package:animate_do/animate_do.dart'; // For animation effects
 import 'package:flutter/material.dart'; // Flutter's core UI package
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'; // For page indicators
 import 'package:lottie/lottie.dart';
@@ -9,7 +10,7 @@ import '../navigation _bar_style/Final_view.dart'; // For Lottie animations
 
 // Stateful widget for the introduction page view
 class IntroductionPageView extends StatefulWidget {
-  const IntroductionPageView({Key? key}) : super(key: key);
+  const IntroductionPageView({super.key});
 
   @override
   State<IntroductionPageView> createState() => _IntroductionPageViewState();
@@ -30,7 +31,6 @@ class _IntroductionPageViewState extends State<IntroductionPageView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       backgroundColor: Colors.white, // Set the background color of the screen
       body: Column(
         children: [
@@ -147,7 +147,10 @@ class _IntroductionPageViewState extends State<IntroductionPageView> {
                     ? Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         child: PrimaryButton(
-                          onTap: () {
+                          onTap: () async {
+                            SharedPreferences hama =
+                                await SharedPreferences.getInstance();
+                            hama.setBool("Onboarding", true);
                             // Navigate to the sign-in screen on the last page
                             Navigator.pushReplacement(
                               context,
@@ -268,15 +271,15 @@ List<Items> listOfItems = [
   Items(
     img: '',
     animationPath: "assets/animation/search.json", // Reusing the same animation
-    title:
-        " لەگەڵ گەڕانی پێشکەوتووی مارکێتا", // Title text
+    title: " لەگەڵ گەڕانی پێشکەوتووی مارکێتا", // Title text
     subTitle:
         " گەڕانی بێ ماندووبوون-تەنها بنووسە، و مارکێتا لە یەک شوێندا دەتبەستێتەوە بە باشترین بەرهەم و گرێبەست و خزمەتگوزارییەکان.", // Subtitle text
   ),
   Items(
     img: '', // Static image for the third page
     title: "مارکێتا بازاڕکردن خێرا دەکات", // Title text for the third page
-    subTitle: "ڕێگەیەکی زیرەکتر و گونجاوتر بۆ بازاڕکردن بدۆزەرەوە-بەخێر بێیت بۆ مارکێتا",
+    subTitle:
+        "ڕێگەیەکی زیرەکتر و گونجاوتر بۆ بازاڕکردن بدۆزەرەوە-بەخێر بێیت بۆ مارکێتا",
     animationPath: "assets/animation/buy.json", // Subtitle text
   )
 ];

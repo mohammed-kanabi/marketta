@@ -9,7 +9,6 @@ import 'package:navigation_view/item_navigation_view.dart';
 import 'package:navigation_view/navigation_view.dart';
 import 'package:shimmer/shimmer.dart';
 
-
 class AppBBN extends StatefulWidget {
   // Constructor takes a boolean parameter `atBottom` to control the fade effect at the bottom.
   const AppBBN({super.key, required this.atBottom});
@@ -21,35 +20,43 @@ class AppBBN extends StatefulWidget {
 }
 
 class _AppBBNState extends State<AppBBN> {
-  int _currentIndex = 0; // Tracks the currently selected index in the navigation bar.
+  int _currentIndex =
+      0; // Tracks the currently selected index in the navigation bar.
   late PageController _pageController; // Controller to manage page views.
 
-  final Color _selectedItemColor = const Color(0XFF4CC3CF); // Color for selected navigation item.
-  final Color _unselectedItemColor = Colors.black; // Color for unselected navigation items.
+  final Color _selectedItemColor =
+      const Color(0XFF4CC3CF); // Color for selected navigation item.
+  final Color _unselectedItemColor =
+      Colors.black; // Color for unselected navigation items.
 
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(initialPage: _currentIndex); // Initialize the PageController with the current index.
+    _pageController = PageController(
+        initialPage:
+            _currentIndex); // Initialize the PageController with the current index.
   }
 
   @override
   void dispose() {
-    _pageController.dispose(); // Dispose of the PageController to free resources.
+    _pageController
+        .dispose(); // Dispose of the PageController to free resources.
     super.dispose();
   }
 
   // Updates the current index when the page changes.
   void _onPageChanged(int index) {
     setState(() {
-      _currentIndex = index; // Update the current index with the selected page index.
+      _currentIndex =
+          index; // Update the current index with the selected page index.
     });
   }
 
   // Handles navigation item selection and updates the page.
   void _onNavigationItemSelected(int index) {
     setState(() {
-      _currentIndex = index; // Update the current index based on the selected navigation item.
+      _currentIndex =
+          index; // Update the current index based on the selected navigation item.
     });
     _pageController.jumpToPage(index); // Jump to the selected page.
   }
@@ -64,9 +71,10 @@ class _AppBBNState extends State<AppBBN> {
         children: [
           // PageView handles the content of each page in the navigation.
           PageView(
-            controller: _pageController, // PageController to manage page changes.
+            controller:
+                _pageController, // PageController to manage page changes.
             onPageChanged: _onPageChanged, // Callback when the page is changed.
-            children:  [
+            children: [
               HomePage(), // Home page widget.
               CategoriesPage(), // Categories page widget.
               FavoritesPage(), // Favorites page widget.
@@ -78,15 +86,19 @@ class _AppBBNState extends State<AppBBN> {
             bottom: 0,
             left: 0,
             right: 0,
-            child: AppFaderEffect(atBottom: widget.atBottom), // Apply the fade effect widget.
+            child: AppFaderEffect(
+                atBottom: widget.atBottom), // Apply the fade effect widget.
           ),
         ],
       ),
       // Bottom navigation bar using NavigationView.
       bottomNavigationBar: NavigationView(
-        onChangePage: _onNavigationItemSelected, // Callback when a navigation item is selected.
-        backgroundColor: theme.scaffoldBackgroundColor, // Set background color of the navigation bar.
-        borderTopColor: _selectedItemColor, // Set the border top color for the navigation bar.
+        onChangePage:
+            _onNavigationItemSelected, // Callback when a navigation item is selected.
+        backgroundColor: theme
+            .scaffoldBackgroundColor, // Set background color of the navigation bar.
+        borderTopColor:
+            _selectedItemColor, // Set the border top color for the navigation bar.
         color: _selectedItemColor, // Set the color for the navigation bar.
         items: [
           // Define navigation items for the bottom bar with different icons.
@@ -143,7 +155,8 @@ class _AppBBNState extends State<AppBBN> {
   Widget _buildShimmerIcon(IconData iconData, bool isSelected) {
     return Shimmer.fromColors(
       baseColor: Colors.white, // Base color for the shimmer effect.
-      highlightColor: _selectedItemColor.withOpacity(0.6), // Highlight color for the shimmer effect.
+      highlightColor: _selectedItemColor
+          .withOpacity(0.6), // Highlight color for the shimmer effect.
       enabled: isSelected, // Enable shimmer only if the item is selected.
       child: Icon(
         iconData, // Icon data passed to the widget.

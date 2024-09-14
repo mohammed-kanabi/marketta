@@ -1,12 +1,105 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:marketta/nav_botton_pages/Favorites_page/favorites_page.dart';
-import 'package:marketta/nav_botton_pages/Home_page/Cart_page.dart';
+import 'package:http/http.dart' as http;
+import 'package:marketta/nav_botton_pages/Categories_page/mycartpage.dart';
+import 'package:marketta/utils/consts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+class CartManager {
+  static final CartManager _instance = CartManager._internal();
+  factory CartManager() => _instance;
+  CartManager._internal();
 
+  final List<CartItem> _cartItems = [];
 
-// ProductDetailItem widget to display detailed information about a product
+  List<CartItem> get cartItems => _cartItems;
+
+  void addItem(CartItem item) {
+    final existingItem = _cartItems.firstWhere(
+      (cartItem) => cartItem.id == item.id,
+      orElse: () =>
+          CartItem(id: 0, name: '', price: 0.0, quantity: 0, picture: ''),
+    );
+
+    if (existingItem.id != 0) {
+      existingItem.quantity += 1;
+    } else {
+      _cartItems.add(item);
+    }
+  }
+
+  void removeItem(int index) {
+    _cartItems.removeAt(index);
+  }
+
+  void clearCart() {
+    _cartItems.clear();
+  }
+
+  double get totalPrice {
+    return _cartItems.fold(
+        0.0, (sum, item) => sum + (item.price * item.quantity));
+  }
+
+  Future<void> loadCartItems(int userId) async {
+    final response = await http.get(
+        Uri.parse('${AppConsts.AppURL}get_cart_items.php?user_id=$userId'));
+    if (response.statusCode == 200) {
+      final List<dynamic> data = json.decode(response.body);
+      _cartItems.clear();
+      for (var item in data) {
+        _cartItems.add(CartItem(
+          id: item['id'],
+          name: item['title'],
+          price: item['price'],
+          quantity: item['quantity'],
+          picture: item['picture'],
+        ));
+      }
+    } else {
+      throw Exception('Failed to load cart items');
+    }
+  }
+}
+
+class CartItem {
+  final int id;
+  final String name;
+  final double price;
+  int quantity;
+  final String picture;
+
+  CartItem(
+      {required this.id,
+      required this.name,
+      required this.price,
+      required this.quantity,
+      required this.picture});
+}
+
+class OrderManager {
+  static final OrderManager _instance = OrderManager._internal();
+  factory OrderManager() => _instance;
+  OrderManager._internal();
+
+  final List<Order> _orders = [];
+
+  List<Order> get orders => _orders;
+
+  void addOrder(Order order) {
+    _orders.add(order);
+  }
+}
+
+class Order {
+  final List<CartItem> items;
+  final double totalPrice;
+
+  Order({required this.items, required this.totalPrice});
+}
+
 class ProductDetailItem extends StatefulWidget {
-  final Map<String, String> item; // The product data passed to the widget
+  final Map<String, dynamic> item;
 
   ProductDetailItem({required this.item});
 
@@ -15,70 +108,88 @@ class ProductDetailItem extends StatefulWidget {
 }
 
 class _ProductDetailItemState extends State<ProductDetailItem> {
-  bool isInCart = false; // Track if the item is in the cart
-  bool isFavorited = false; // Track the favorite status
-  int rating = 0; // Track the star rating
+  bool isInCart = false;
+  bool isFavorited = false;
+  int rating = 0;
+  int userId = -1;
 
-  // Toggle the cart status of the item
-  void toggleCartStatus() {
+  @override
+  void initState() {
+    super.initState();
+    _loadUserId();
+  }
+
+  void _loadUserId() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      userId = prefs.getInt('id') ?? -1;
+    });
+  }
+
+  void toggleCartStatus() async {
     setState(() {
       isInCart = !isInCart;
     });
 
     if (isInCart) {
-      // Add item to cart
       final cartItem = CartItem(
-        name: widget.item['name'] ?? 'ناوی بەرهەم',
-        quantity: 1, // Default quantity for new items
-        price: double.tryParse(widget.item['price'] ?? '0') ?? 0.0,
-        
+        id: widget.item['id'],
+        name: widget.item['title'] ?? 'No Name',
+        quantity: 1,
+        price: double.tryParse(widget.item['price'].toString()) ?? 0.0,
+        picture: widget.item['picture'] ?? '',
       );
-
       CartManager().addItem(cartItem);
 
-      // Show a Snackbar to confirm the item was added
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${widget.item['name']} زیاد دەکرێت بۆ سەبەتە',style: TextStyle(fontFamily: 'schyler'),),
-        ),
+      final response = await http.post(
+        Uri.parse('${AppConsts.AppURL}add_to_cart.php'),
+        body: {
+          'user_id': userId.toString(),
+          'item_id': widget.item['id'].toString(),
+        },
       );
-    }
-  }
 
-  // Toggle the favorite status of the item
-  void toggleFavoriteStatus() {
-    setState(() {
-      isFavorited = !isFavorited;
-    });
-
-    if (isFavorited) {
-      // Add item to favorites
-      final favoriteItem = FavoriteItem(
-        name: widget.item['name'] ?? 'ناوی بەرهەم',
-        image: widget.item['image'] ?? '',
-      );
-      FavoritesManager().addItem(favoriteItem);
-
-      // Show a Snackbar to confirm the item was added
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${widget.item['name']} زیادکرا بۆ بەشی حەزەکانت ',style: TextStyle(fontFamily: 'schyler'),),
-        ),
-      );
+      if (response.statusCode == 200) {
+        final responseData = json.decode(response.body);
+        if (responseData['status'] == 'success') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('${widget.item['title']} زیادکرا بۆ سەبەتە'),
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                  'Failed to add item to cart: ${responseData['message']}'),
+            ),
+          );
+        }
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Failed to communicate with the server'),
+          ),
+        );
+      }
     } else {
-      // Remove the item from favorites if not favorited
-      FavoritesManager().removeItem(widget.item['name'] ?? '');
+      CartManager().removeItem(
+          CartManager().cartItems.indexWhere((i) => i.id == widget.item['id']));
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${widget.item['title']} سڕایەوە'),
+        ),
+      );
     }
   }
 
-  // Update the rating with the new value
   void updateRating(int newRating) {
     setState(() {
       rating = newRating;
     });
   }
 
-  // Build the star rating UI
   Widget buildStarRating() {
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -87,7 +198,7 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
           icon: Icon(
             index < rating ? Icons.star : Icons.star_border,
             color: index < rating ? Colors.yellow : Colors.black,
-            size: 30, // Adjust the size as needed
+            size: 30,
           ),
           onPressed: () {
             updateRating(index + 1);
@@ -100,118 +211,157 @@ class _ProductDetailItemState extends State<ProductDetailItem> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(kToolbarHeight),
-        child: Container(
-          padding: EdgeInsets.all(8.0),
-          child: AppBar(
-            backgroundColor: Colors.white,
-            elevation: 0,
-            leading: Container(
-              decoration: BoxDecoration(
-                color: Colors.grey.shade200.withOpacity(0.6),
-                borderRadius: BorderRadius.circular(30.0),
-              ),
-              child: IconButton(
-                icon: Icon(Icons.arrow_back, color: const Color.fromARGB(255, 90, 24, 24)),
-                onPressed: () {
-                  Navigator.pop(context); // Navigate back
-                },
-              ),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back,
+              color: Color.fromARGB(255, 90, 24, 24)),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              isFavorited ? Icons.favorite : Icons.favorite_border,
+              color: isFavorited ? Colors.red : Colors.black,
             ),
-            actions: [
-              // Favorite icon with toggle functionality
-              IconButton(
-                icon: Icon(
-                  isFavorited ? Icons.favorite : Icons.favorite_border,
-                  color: isFavorited ? Colors.red : Colors.black,
-                ),
-                onPressed: toggleFavoriteStatus,
-              ),
-              // Rating icon to open a dialog for rating
-              IconButton(
-                icon: Icon(
-                  Icons.star_border_outlined,
-                  color: Colors.black,
-                ),
-                onPressed: () {
-                  // Show a dialog to select a rating
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('ئەم بەرهەمە هەڵسەنگێنە',style: TextStyle(fontFamily: 'schyler'),),
-                        content: buildStarRating(), // Use the star rating widget
-                      );
-                    },
+            onPressed: () {
+              setState(() {
+                isFavorited = !isFavorited;
+              });
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.star_border_outlined, color: Colors.black),
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  return AlertDialog(
+                    title: const Text('ئەم بەرهەمە هەڵبسەنگێنە',
+                        style: TextStyle(fontFamily: 'schyler')),
+                    content: buildStarRating(),
                   );
                 },
-              ),
-            ],
+              );
+            },
           ),
-        ),
+        ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
             child: Container(
-              color: Color(0XFF4CC3CF),
+              color: const Color(0XFF4CC3CF),
               child: Column(
                 children: [
-                  // Display the product image
-                  Image.asset(
-                    widget.item['image'] ?? 'assets/images/mahmud.jpg',
-                    height: 350,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                  SizedBox(height: 16.0),
-                  // Display the product name
+                  widget.item['picture'] != null
+                      ? Image.memory(
+                          base64Decode(widget.item['picture']),
+                          height: 350,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        )
+                      : const SizedBox(
+                          height: 350,
+                          child: Center(child: Text("No Image Available")),
+                        ),
+                  const SizedBox(height: 16.0),
                   Text(
-                    widget.item['name'] ?? 'ناوی بەرهەم',
-                    style: TextStyle(
+                    widget.item['title'] ?? 'No Title',
+                    style: const TextStyle(
                       fontSize: 24.0,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
-                      fontFamily: 'schyler'
+                      fontFamily: 'schyler',
                     ),
                   ),
-                  SizedBox(height: 8.0),
-                  // Display the product price
+                  const SizedBox(height: 8.0),
                   Text(
-                    widget.item['price'] ?? 'نرخی بەرهەم',
-                    style: TextStyle(
+                    'نرخ: \$${widget.item['price']?.toString() ?? 'No Price'}',
+                    style: const TextStyle(
                       fontSize: 20.0,
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'schyler'
+                      fontFamily: 'schyler',
                     ),
                   ),
-                  SizedBox(height: 16.0),
-                  // Display the current rating as stars
+                  const SizedBox(height: 16.0),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Text(
+                      widget.item['description'] ?? 'No Description',
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: Colors.white,
+                        fontFamily: 'schyler',
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: 16.0),
                   buildStarRating(),
                 ],
               ),
             ),
           ),
-          // Button to add or remove item from cart
           Container(
+            width: double.infinity,
             color: Colors.white,
-            padding: EdgeInsets.all(16.0),
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: isInCart ? Colors.grey : Color(0XFF4CC3CF),
-                padding: EdgeInsets.symmetric(vertical: 16.0),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        isInCart ? Colors.grey : const Color(0XFF4CC3CF),
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                    minimumSize: const Size(
+                        double.infinity, 48), // Set width to infinity
+                  ),
+                  onPressed: userId < 0 ? null : toggleCartStatus,
+                  child: Text(
+                    isInCart ? 'لە سەبەتەدایە' : 'زیادکردن بۆ سەبەتە',
+                    style: const TextStyle(
+                      fontSize: 18.0,
+                      color: Colors.white,
+                      fontFamily: 'schyler',
+                    ),
+                  ),
                 ),
-              ),
-              child: Text(
-                isInCart ? 'لە سەبەتەدایە' : 'زیادکردن بۆ سەبەتە',
-                style: TextStyle(fontSize: 18.0, color: Colors.white,fontFamily: 'schyler'),
-              ),
-              onPressed: toggleCartStatus,
+                const SizedBox(height: 16.0),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => MyCartPage()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0XFF4CC3CF),
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                    minimumSize: const Size(
+                        double.infinity, 48), // Set width to infinity
+                  ),
+                  child: const Text(
+                    'بینینی سەبەتە',
+                    style: TextStyle(
+                      fontSize: 18.0,
+                      color: Colors.white,
+                      fontFamily: 'schyler',
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
